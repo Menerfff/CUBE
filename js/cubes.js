@@ -11,11 +11,12 @@ const POSITIONS = [
     'rotateX(-90deg) translateZ(50px)',
 ];
 const DEBUT_INPUT = document.getElementById('debut');
-let DEBUT = Number(DEBUT_INPUT.value);
+let DEBUT = Number(DEBUT_INPUT.value)-1;
 const CURSEUR = document.getElementById('curseur');
 const VALEUR = document.getElementById('valeur');
-DEBUT_INPUT.max = MUSIQUES.length - 1;
-CURSEUR.max = MUSIQUES.length - debut;
+DEBUT_INPUT.max = MUSIQUES.length;
+CURSEUR.max = MUSIQUES.length - DEBUT;
+VALEUR.max = CURSEUR.max;
 
 const aleatoire = (min, max) => Math.random() * (max - min) + min;
 
@@ -67,15 +68,25 @@ function ajusterCubes(n) {
     }
 }
 
+function appliquerNombre(n) {
+    n = Math.min(Math.max(Math.round(n) || 1, 1), Number(CURSEUR.max));
+    CURSEUR.value = n;
+    VALEUR.value = n;
+    ajusterCubes(n);
+}
+
 CURSEUR.addEventListener('input', () => {
-    VALEUR.textContent = CURSEUR.value;
-    ajusterCubes(Number(CURSEUR.value));
-})
+    appliquerNombre(Number(CURSEUR.value));
+});
+
+VALEUR.addEventListener('change', () => {
+    appliquerNombre(Number(VALEUR.value));
+});
 
 DEBUT_INPUT.addEventListener('input', () => {
-    DEBUT = Math.min(Math.max(Number(DEBUT_INPUT.value) || 0, 0), MUSIQUES.length - 1);
+    DEBUT = Math.min(Math.max(Number(DEBUT_INPUT.value) || 1, 1), MUSIQUES.length)-1;
     CURSEUR.max = MUSIQUES.length - DEBUT;
-    VALEUR.textContent = CURSEUR.value;
+    VALEUR.value = CURSEUR.value;
 
     document.querySelectorAll('.cube').forEach((cube) => cube.remove());
     ajusterCubes(Number(CURSEUR.value));
