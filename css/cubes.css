@@ -54,6 +54,51 @@ body {
     0 0 30px hsl(var(--teinte, 210) 95% 60% / 0.85);
 }
 
+/* ---------- CURSEUR ---------- */
+
+.reglage {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 10px 22px;
+    color: #f4f4f8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+}
+
+.reglage label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reglage input[type="range"] {
+    accent-color: #1ed760;
+    cursor: pointer;
+}
+
+.reglage input[type="number"] {
+    width: 72px;
+    padding: 4px 8px;
+    color: #f4f4f8;
+    font: inherit;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+.reglage input[type="number"]:focus {
+    outline: 2px solid #1ed760;
+    outline-offset: 1px;
+}
+
 @keyframes slidein {
   from {
     transform: translateX(0%) rotateX(var(--rx)) rotateY(var(--ry));

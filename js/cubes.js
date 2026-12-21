@@ -1,5 +1,7 @@
+// --- Constantes --- // 
+
 export const MUSIQUES = await (await fetch('./musiques.json')).json();
-// --- Constantes ---
+
 const POSITIONS = [
     'translateZ(50px)',
     'rotateY(180deg) translateZ(50px)',
@@ -8,6 +10,12 @@ const POSITIONS = [
     'rotateX(90deg) translateZ(50px)',
     'rotateX(-90deg) translateZ(50px)',
 ];
+const DEBUT_INPUT = document.getElementById('debut');
+let DEBUT = Number(DEBUT_INPUT.value);
+const CURSEUR = document.getElementById('curseur');
+const VALEUR = document.getElementById('valeur');
+DEBUT_INPUT.max = MUSIQUES.length - 1;
+CURSEUR.max = MUSIQUES.length - debut;
 
 const aleatoire = (min, max) => Math.random() * (max - min) + min;
 
@@ -15,6 +23,7 @@ const aleatoire = (min, max) => Math.random() * (max - min) + min;
 function creerCube(i) {
     const cube = document.createElement('div');
     cube.classList.add('cube');
+    cube.dataset.index = i + DEBUT;
 
     cube.style.left = `${aleatoire(0, 90)}vw`;
     cube.style.top = `${aleatoire(0, 90)}vh`;
@@ -31,8 +40,8 @@ function creerCube(i) {
     cube.style.animationDelay = `-${aleatoire(0, 10)}s`;
 
     // pochette sur les faces (seulement si le morceau en a une)
-    if (MUSIQUES[i].cover) {
-        cube.style.setProperty('--cover', `url("${MUSIQUES[i].cover}")`);
+    if (MUSIQUES[i + DEBUT].cover) {
+        cube.style.setProperty('--cover', `url("${MUSIQUES[i + DEBUT].cover}")`);
     }
 
     POSITIONS.forEach((position) => {
@@ -47,11 +56,29 @@ function creerCube(i) {
 }
 
 // --- Initialisation ---
-const nombre = /*Number(prompt('Entre un nombre de cubes souhaité : '));*/ 8;
-const fragment = document.createDocumentFragment(); // Conteneur temporaire en mémoire
 
-for (let i = 0; i < nombre; i++) {
-    fragment.append(creerCube(i));
+function ajusterCubes(n) {
+    const CUBES = document.querySelectorAll('.cube');
+    for (let i = CUBES.length; i < n; i++) {
+        document.body.append(creerCube(i))
+    }
+    for (let i = CUBES.length - 1; i >= n; i--) {
+        CUBES[i].remove()
+    }
 }
 
-document.body.append(fragment);
+CURSEUR.addEventListener('input', () => {
+    VALEUR.textContent = CURSEUR.value;
+    ajusterCubes(Number(CURSEUR.value));
+})
+
+DEBUT_INPUT.addEventListener('input', () => {
+    DEBUT = Math.min(Math.max(Number(DEBUT_INPUT.value) || 0, 0), MUSIQUES.length - 1);
+    CURSEUR.max = MUSIQUES.length - DEBUT;
+    VALEUR.textContent = CURSEUR.value;
+
+    document.querySelectorAll('.cube').forEach((cube) => cube.remove());
+    ajusterCubes(Number(CURSEUR.value));
+});
+
+ajusterCubes(Number(CURSEUR.value));

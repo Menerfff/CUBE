@@ -5,9 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/cubes.css">
     <link rel="stylesheet" href="css/modale.css">
-    <script type="module" src="js/modale.js"></script>
     <title>Cubes aléatoires</title>
 </head>
 <body>
+<div class="reglage">
+    <label>
+        Cubes : <output id="valeur">8</output>
+        <input type="range" id="curseur" min="1" value="8">
+    </label>
+    <label>
+        Début :
+        <input type="number" id="debut" min="0" value="9">
+    </label>
+</div>
+
+    <script type="module" src="js/modale.js"></script>
 </body>
 </html>
