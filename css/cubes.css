@@ -1,56 +1,65 @@
 body {
-    perspective: 1000px;
-    margin: 0;
-    min-height: 100vh;
-    overflow: hidden;
-    background: radial-gradient(circle at 30% 20%, #1c2142 0%, #0b0d1c 55%, #05060d 100%);
+  perspective: 1000px;
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 20%, #1c2142 0%, #0b0d1c 55%, #05060d 100%);
 }
 
 /* ---------- Cube ---------- */
 .cube {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    transform-style: preserve-3d;
-    cursor: pointer;
-    animation: slidein 2s ease-in-out infinite alternate;
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  animation: slidein 2s ease-in-out infinite alternate;
 }
 
 /* ---------- Faces ---------- */
 .face {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    box-sizing: border-box;
-    border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    backface-visibility: hidden;
-    /* couleur du cube : teinte + luminosité propre à chaque face */
-    background-color: hsl(var(--teinte, 210) 80% var(--l, 55%));
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  box-sizing: border-box;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backface-visibility: hidden;
+  /* couleur du cube : teinte + luminosité propre à chaque face (sans pochette) */
+  background-color: hsl(var(--teinte, 210) 80% var(--l, 55%));
+  background-image:
+    /* ombre propre à chaque face : redonne du volume quand la pochette est affichée */
+    linear-gradient(rgba(0, 0, 0, var(--ombre, 0)), rgba(0, 0, 0, var(--ombre, 0))),
     /* reflet lumineux */
-    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 55%);
-    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.22);
-    transition: box-shadow 0.25s ease;
+    linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 55%),
+    /* pochette */
+    var(--cover, none);
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.22);
+  transition: box-shadow 0.25s ease;
 }
 
-.face:nth-child(1) { --l: 58%; }  /* devant  */
-.face:nth-child(2) { --l: 38%; }  /* derrière */
-.face:nth-child(3) { --l: 48%; }  /* droite  */
-.face:nth-child(4) { --l: 42%; }  /* gauche  */
-.face:nth-child(5) { --l: 72%; }  /* dessus  */
-.face:nth-child(6) { --l: 28%; }  /* dessous */
+/* éclairage : le dessus est le plus clair, le dessous le plus sombre */
+.face:nth-child(1) { --l: 58%; --ombre: 0.05; }  /* devant   */
+.face:nth-child(2) { --l: 38%; --ombre: 0.4; }   /* derrière */
+.face:nth-child(3) { --l: 48%; --ombre: 0.2; }   /* droite   */
+.face:nth-child(4) { --l: 42%; --ombre: 0.3; }   /* gauche   */
+.face:nth-child(5) { --l: 72%; --ombre: 0; }     /* dessus   */
+.face:nth-child(6) { --l: 28%; --ombre: 0.5; }   /* dessous  */
 
 .cube:hover .face {
-    box-shadow:
-        inset 0 0 26px rgba(255, 255, 255, 0.5),
-        0 0 30px hsl(var(--teinte, 210) 95% 60% / 0.85);
+  box-shadow:
+    inset 0 0 26px rgba(255, 255, 255, 0.5),
+    0 0 30px hsl(var(--teinte, 210) 95% 60% / 0.85);
 }
 
 @keyframes slidein {
   from {
-    transform: translateX(0%) rotateX(var(--rx)) rotateY(var(--ry)); /* c */
+    transform: translateX(0%) rotateX(var(--rx)) rotateY(var(--ry));
   }
+
   to {
-    transform: translateX(100%) rotateX(calc(var(--rx) + 360deg * var(--sens-x))) rotateY(calc(var(--ry) + 360deg * var(--sens-y))); /* c */
+    transform: translateX(100%) rotateX(calc(var(--rx) + 360deg * var(--sens-x))) rotateY(calc(var(--ry) + 360deg * var(--sens-y)));
   }
 }
