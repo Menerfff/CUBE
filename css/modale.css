@@ -1,0 +1,156 @@
+/* ---------- Conteneur plein écran ---------- */
+.musique {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+/* ---------- Fond flouté (bloque aussi les clics sur les cubes) ---------- */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 10, 20, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: fondu 0.25s ease-out;
+}
+
+/* ---------- Carte ---------- */
+.modale {
+    position: relative;
+    width: min(440px, 100%);
+    box-sizing: border-box;
+    padding: 36px 32px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+    color: #f4f4f8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(160deg, rgba(40, 44, 70, 0.92), rgba(18, 20, 36, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    animation: apparition 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* Petite pastille musique au-dessus du titre */
+.modale::before {
+    content: "♪";
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+    color: #0b0d17;
+    background: linear-gradient(135deg, #1ed760, #7affb0);
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(30, 215, 96, 0.35);
+}
+
+/* ---------- Titre ---------- */
+.titre {
+    margin: 0;
+    max-width: 100%;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+    overflow-wrap: anywhere;   /* évite de déborder avec les titres très longs */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ---------- Lien ---------- */
+.lien {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px 22px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0b0d17;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: #1ed760;
+    border-radius: 999px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.lien:hover {
+    background: #3dff85;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(30, 215, 96, 0.35);
+}
+
+.lien:active {
+    transform: translateY(0);
+}
+
+.lien:focus-visible,
+.fermeture:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* ---------- Croix de fermeture ---------- */
+.fermeture {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.2s ease;
+}
+
+.fermeture:hover {
+    color: #fff;
+    background: rgba(255, 90, 90, 0.85);
+    transform: rotate(90deg);
+}
+
+/* ---------- Animations ---------- */
+@keyframes fondu {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .overlay,
+    .modale,
+    .lien,
+    .fermeture {
+        animation: none;
+        transition: none;
+    }
+}
