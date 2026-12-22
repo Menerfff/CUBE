@@ -3,7 +3,6 @@ body {
     height: 100vh;
     overflow: hidden;
     background: #121212;
-    perspective: 1000px;
 }
 
 .template {
@@ -11,8 +10,10 @@ body {
     gap: 10px;
     position: absolute;
     inset: 0;
-    transform-style: preserve-3d;
-    transform: translate(-30%, -30%) scale(2) rotateY(20deg) rotateX(50deg) rotateZ(-40deg);
+    /* décalage entre le centre de .template (très haut) et le centre de l'écran :
+       garde le point de fuite au milieu de l'écran, comme avec perspective sur le body */
+    --d: calc(50vh - (var(--distance) - 10px) / 2);
+    transform: translateY(var(--d)) perspective(1000px) translateY(calc(-1 * var(--d))) translate(-30%, -30%) scale(2.5) rotateY(20deg) rotateX(50deg) rotateZ(-40deg);
 }
 
 .column {
@@ -25,9 +26,19 @@ body {
 .card {
     width: 150px;
     height: 150px;
+    border-radius: 12px;
     flex-shrink: 0;
-    background-size: cover;
+    /* léger zoom : rogne la marge sombre que certaines pochettes ont sur leurs bords */
+    background-size: 106% 106%;
     background-position: center;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.card:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+    filter: brightness(1.25);
+    z-index: 1;
 }
 
 .column:nth-child(even) {
