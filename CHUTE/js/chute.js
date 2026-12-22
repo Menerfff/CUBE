@@ -1,5 +1,5 @@
 const res = await fetch('./musiques.json');
-const MUSIQUES = await res.json();
+export const MUSIQUES = await res.json();
 
 const TEMPLATE = document.createElement('div');
 TEMPLATE.classList.add('template');
@@ -12,7 +12,9 @@ while (c < 20) {
         const CARD = document.createElement('div');
         COLUMN.appendChild(CARD);
         CARD.classList.add('card');
-        CARD.style.backgroundImage = `url(${MUSIQUES[(i + c *7) % MUSIQUES.length].cover}) `;
+        const INDEX = [(i + c *7) % MUSIQUES.length];
+        CARD.dataset.index = INDEX;
+        CARD.style.backgroundImage = `url(${MUSIQUES[INDEX].cover})`;
     }
     TEMPLATE.appendChild(COLUMN)
     c++
