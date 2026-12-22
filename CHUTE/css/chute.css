@@ -1,0 +1,45 @@
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #121212;
+    perspective: 1000px;
+}
+
+.template {
+    display: flex;
+    gap: 10px;
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: translate(-30%, -30%) scale(2) rotateY(20deg) rotateX(50deg) rotateZ(-40deg);
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: chute 60s linear infinite;
+}
+
+.card {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center;
+}
+
+.column:nth-child(even) {
+    animation-direction: reverse;
+}
+
+@keyframes chute {
+    from {
+        translate: 0 0;
+    }
+
+    to {
+        translate: 0 calc(-1 * var(--distance));
+    }
+}
