@@ -67,9 +67,3 @@ document.addEventListener('click', (e) => {
     document.body.append(MUSIQUE)
 
 });
-
-/*
-1/ Modale pop up
-2/ Contenu => Titre, durée, liens
-3/ Fermeture modale
-*/
