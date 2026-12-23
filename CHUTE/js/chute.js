@@ -6,13 +6,13 @@ TEMPLATE.classList.add('template');
 
 let c = 0
 while (c < 20) {
-    let COLUMN = document.createElement('div');
+    const COLUMN = document.createElement('div');
     COLUMN.classList.add('column');
     for (let i = 0; i < MUSIQUES.length*2; i++) {
         const CARD = document.createElement('div');
         COLUMN.appendChild(CARD);
         CARD.classList.add('card');
-        const INDEX = [(i + c *7) % MUSIQUES.length];
+        const INDEX = (i + c * 7) % MUSIQUES.length;
         CARD.dataset.index = INDEX;
         CARD.style.backgroundImage = `url(${MUSIQUES[INDEX].cover})`;
     }
