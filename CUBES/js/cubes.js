@@ -22,27 +22,27 @@ const aleatoire = (min, max) => Math.random() * (max - min) + min;
 
 // --- Création d'un cube avec ses 6 faces ---
 function creerCube(i) {
-    const cube = document.createElement('div');
-    cube.classList.add('cube');
-    cube.dataset.index = i + DEBUT;
+    const CUBE = document.createElement('div');
+    CUBE.classList.add('cube');
+    CUBE.dataset.index = i + DEBUT;
 
-    cube.style.left = `${aleatoire(0, 90)}vw`;
-    cube.style.top = `${aleatoire(0, 90)}vh`;
+    CUBE.style.left = `${aleatoire(0, 90)}vw`;
+    CUBE.style.top = `${aleatoire(0, 90)}vh`;
     // l'orientation de départ passe en variables CSS, utilisées par l'animation
-    cube.style.setProperty('--rx', `${aleatoire(0, 360)}deg`);
-    cube.style.setProperty('--ry', `${aleatoire(0, 360)}deg`);
+    CUBE.style.setProperty('--rx', `${aleatoire(0, 360)}deg`);
+    CUBE.style.setProperty('--ry', `${aleatoire(0, 360)}deg`);
     // sens de rotation aléatoire (1 ou -1) sur chaque axe
-    cube.style.setProperty('--sens-x', Math.random() < 0.5 ? 1 : -1);
-    cube.style.setProperty('--sens-y', Math.random() < 0.5 ? 1 : -1);
+    CUBE.style.setProperty('--sens-x', Math.random() < 0.5 ? 1 : -1);
+    CUBE.style.setProperty('--sens-y', Math.random() < 0.5 ? 1 : -1);
     // une teinte par cube (le CSS gère l'éclairage de chaque face)
-    cube.style.setProperty('--teinte', Math.floor(aleatoire(0, 360)));
+    CUBE.style.setProperty('--teinte', Math.floor(aleatoire(0, 360)));
     // durée aléatoire, et délai négatif pour que les cubes ne démarrent pas en même temps
-    cube.style.animationDuration = `${aleatoire(3, 10)}s`;
-    cube.style.animationDelay = `-${aleatoire(0, 10)}s`;
+    CUBE.style.animationDuration = `${aleatoire(3, 10)}s`;
+    CUBE.style.animationDelay = `-${aleatoire(0, 10)}s`;
 
     // pochette sur les faces (seulement si le morceau en a une)
     if (MUSIQUES[i + DEBUT].cover) {
-        cube.style.setProperty('--cover', `url("${MUSIQUES[i + DEBUT].cover}")`);
+        CUBE.style.setProperty('--cover', `url("${MUSIQUES[i + DEBUT].cover}")`);
     }
 
     POSITIONS.forEach((position) => {
@@ -50,10 +50,10 @@ function creerCube(i) {
         face.classList.add('face');
         face.style.transform = position;
 
-        cube.append(face);
+        CUBE.append(face);
     });
 
-    return cube;
+    return CUBE;
 }
 
 // --- Initialisation ---
@@ -88,7 +88,7 @@ DEBUT_INPUT.addEventListener('input', () => {
     CURSEUR.max = MUSIQUES.length - DEBUT;
     VALEUR.value = CURSEUR.value;
 
-    document.querySelectorAll('.cube').forEach((cube) => cube.remove());
+    document.querySelectorAll('.cube').forEach((CUBE) => CUBE.remove());
     ajusterCubes(Number(CURSEUR.value));
 });
 
