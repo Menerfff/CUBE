@@ -7,18 +7,18 @@ document.addEventListener('pointerdown', (e) => {
 
     const i = Number(CARD.dataset.index)
     if (document.querySelector('.musique')) return
-    let MUSIQUE = document.createElement('div')
+    const MUSIQUE = document.createElement('div')
     MUSIQUE.classList.add('musique')
 
-    let OVERLAY = document.createElement('div')
+    const OVERLAY = document.createElement('div')
     OVERLAY.classList.add('overlay')
     MUSIQUE.append(OVERLAY)
 
-    let MODALE = document.createElement('div')
+    const MODALE = document.createElement('div')
     MODALE.classList.add('modale')
 
     if (MUSIQUES[i].cover) {
-        let COVER = document.createElement('div')
+        const COVER = document.createElement('div')
         COVER.classList.add('cover')
         COVER.style.backgroundImage = `url("${MUSIQUES[i].cover}")`
         COVER.setAttribute('role', 'img')
@@ -29,21 +29,21 @@ document.addEventListener('pointerdown', (e) => {
         MODALE.style.setProperty('--cover', `url("${MUSIQUES[i].cover}")`)
     }
 
-    let TITRE = document.createElement('h1')
+    const TITRE = document.createElement('h1')
     TITRE.classList.add('titre')
     TITRE.textContent = MUSIQUES[i].titre
     MODALE.append(TITRE)
 
     // lecteur et lien : seulement si le morceau a un lien
     if (MUSIQUES[i].lien) {
-        let LECTEUR = document.createElement('iframe')
+        const LECTEUR = document.createElement('iframe')
         LECTEUR.classList.add('lecteur')
         LECTEUR.src = MUSIQUES[i].lien.replace('/track/', '/embed/track/')
         LECTEUR.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
         LECTEUR.loading = 'lazy'
         MODALE.append(LECTEUR)
 
-        let LIEN = document.createElement('a')
+        const LIEN = document.createElement('a')
         LIEN.classList.add('lien')
         LIEN.href = MUSIQUES[i].lien
         LIEN.target = '_blank'
@@ -51,9 +51,9 @@ document.addEventListener('pointerdown', (e) => {
         MODALE.append(LIEN)
     }
 
-    let FERMETURE = document.createElement('div')
+    const FERMETURE = document.createElement('div')
     FERMETURE.classList.add('fermeture')
-    let X = document.createElement('span')
+    const X = document.createElement('span')
     X.textContent = 'X'
     FERMETURE.append(X)
     MODALE.append(FERMETURE)
